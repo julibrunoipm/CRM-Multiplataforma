@@ -58,6 +58,21 @@ frontend/    Interfaz HTML, estilos CSS, JavaScript y archivos PWA.
 La carpeta `frontend` debe utilizarse como raíz al iniciar el servidor web para
 que el modo offline abarque toda la aplicación.
 
+## Backend web
+
+El backend expone una API local en `http://127.0.0.1:8080`. Sus rutas iniciales
+son:
+
+- `GET /api/health`: comprueba el estado del servidor.
+- `GET /api/clients`: lista los clientes.
+- `GET /api/clients/{id}`: consulta un cliente.
+- `POST /api/clients`: crea un cliente.
+- `PUT /api/clients/{id}`: actualiza un cliente.
+- `DELETE /api/clients/{id}`: elimina un cliente.
+
+El ejecutable inicia el servidor web de forma predeterminada. Para utilizar el
+menú anterior de terminal se puede ejecutar `crm_backend --console`.
+
 ## Estado
 
 Proyecto en etapa inicial: alcance y hoja de ruta definidos.

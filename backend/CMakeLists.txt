@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.16)
 
 project(CrmMultiplataforma VERSION 0.1.0 LANGUAGES CXX)
 
+find_package(Threads REQUIRED)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -43,12 +45,26 @@ target_link_libraries(crm_console
     PUBLIC crm_application
 )
 
+add_library(crm_web
+    src/web/WebServer.cpp
+)
+
+target_include_directories(crm_web
+    PUBLIC include
+    PRIVATE vendor
+)
+
+target_link_libraries(crm_web
+    PUBLIC crm_application
+    PRIVATE Threads::Threads
+)
+
 add_executable(crm_backend
     src/main.cpp
 )
 
 target_link_libraries(crm_backend
-    PRIVATE crm_console
+    PRIVATE crm_console crm_web
 )
 
 include(CTest)
