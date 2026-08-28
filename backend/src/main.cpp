@@ -1,9 +1,11 @@
+#include "crm/console/ConsoleApp.hpp"
+
 #include <iostream>
 
 using namespace std;
 
 int main()
 {
-    cout << "Backend del CRM iniciado" << endl;
-    return 0;
+    crm::ConsoleApp application(cin, cout);
+    return application.run();
 }

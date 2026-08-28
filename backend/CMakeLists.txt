@@ -28,12 +28,24 @@ target_link_libraries(crm_application
     PUBLIC crm_domain
 )
 
+add_library(crm_console
+    src/console/ConsoleApp.cpp
+)
+
+target_include_directories(crm_console
+    PUBLIC include
+)
+
+target_link_libraries(crm_console
+    PUBLIC crm_application
+)
+
 add_executable(crm_backend
     src/main.cpp
 )
 
 target_link_libraries(crm_backend
-    PRIVATE crm_application
+    PRIVATE crm_console
 )
 
 include(CTest)
@@ -68,4 +80,14 @@ if(BUILD_TESTING)
     )
 
     add_test(NAME client_repository_test COMMAND client_repository_test)
+
+    add_executable(console_app_test
+        tests/ConsoleAppTest.cpp
+    )
+
+    target_link_libraries(console_app_test
+        PRIVATE crm_console
+    )
+
+    add_test(NAME console_app_test COMMAND console_app_test)
 endif()
