@@ -18,12 +18,40 @@
       <h1>CRM Multiplataforma</h1>
     </header>
 
-    <main class="welcome" aria-labelledby="welcome-title">
-      <div class="welcome__icon" aria-hidden="true">🤝</div>
-      <h2 id="welcome-title">Proyecto iniciado</h2>
-      <p>La base del sistema está preparada con HTML, CSS y JavaScript.</p>
+    <main class="login" aria-labelledby="login-title">
+      <div class="login__icon" aria-hidden="true">🤝</div>
+      <h2 id="login-title">Iniciar sesión</h2>
+      <p>Ingresá con tu cuenta para acceder al CRM.</p>
       <p id="connection-status" class="connection-status" aria-live="polite"></p>
-      <button id="start-button" type="button">Comenzar</button>
+
+      <form id="login-form" class="login-form">
+        <div class="form-field">
+          <label for="email">Correo electrónico</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="nombre@empresa.com"
+            required
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="password">Contraseña</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <button type="submit">Ingresar</button>
+      </form>
+
       <p id="status-message" class="status-message" aria-live="polite"></p>
     </main>
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'crm-shell-v1';
+const CACHE_NAME = 'crm-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',

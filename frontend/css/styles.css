@@ -27,9 +27,9 @@ body {
   font-size: 1.4rem;
 }
 
-.welcome {
-  width: min(90%, 600px);
-  margin: 5rem auto;
+.login {
+  width: min(90%, 460px);
+  margin: 4rem auto;
   padding: 2.5rem;
   text-align: center;
   background: #ffffff;
@@ -37,17 +37,48 @@ body {
   box-shadow: 0 8px 30px rgb(31 42 89 / 12%);
 }
 
-.welcome__icon {
+.login__icon {
   font-size: 4rem;
 }
 
-.welcome h2 {
+.login h2 {
   margin-bottom: 0.5rem;
   font-size: 2rem;
 }
 
-.welcome p {
+.login > p {
   color: #5f6368;
+}
+
+.login-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  color: #202124;
+  font: inherit;
+  background: #ffffff;
+  border: 1px solid #aeb4c2;
+  border-radius: 8px;
+}
+
+.form-field input:focus {
+  border-color: #3346a8;
+  outline: 3px solid #dfe4ff;
 }
 
 .connection-status {
@@ -69,7 +100,7 @@ body {
 }
 
 button {
-  margin-top: 1rem;
+  width: 100%;
   padding: 0.75rem 1.5rem;
   color: #ffffff;
   font: inherit;
@@ -94,8 +125,12 @@ button:focus-visible {
   font-weight: 600;
 }
 
+.status-message--success {
+  color: #176b3a;
+}
+
 @media (max-width: 600px) {
-  .welcome {
+  .login {
     margin-top: 2rem;
     padding: 2rem 1.25rem;
   }

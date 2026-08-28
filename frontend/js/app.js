@@ -1,4 +1,4 @@
-const startButton = document.querySelector('#start-button');
+const loginForm = document.querySelector('#login-form');
 const statusMessage = document.querySelector('#status-message');
 const connectionStatus = document.querySelector('#connection-status');
 
@@ -24,6 +24,12 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-startButton.addEventListener('click', () => {
-  statusMessage.textContent = 'Próximo paso: crear la pantalla de inicio de sesión.';
+loginForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(loginForm);
+  const email = formData.get('email').trim();
+
+  statusMessage.textContent = `Datos de ${email} listos para validar.`;
+  statusMessage.classList.add('status-message--success');
 });
