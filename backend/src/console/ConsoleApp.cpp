@@ -7,8 +7,8 @@ using namespace std;
 
 namespace crm {
 
-ConsoleApp::ConsoleApp(istream& input, ostream& output)
-    : input_(input), output_(output)
+ConsoleApp::ConsoleApp(istream& input, ostream& output, ClientRepository& clients)
+    : input_(input), output_(output), clients_(clients)
 {
 }
 

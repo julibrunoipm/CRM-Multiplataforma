@@ -1,6 +1,6 @@
 #pragma once
 
-#include "crm/domain/Client.hpp"
+#include "crm/repository/ClientRepository.hpp"
 
 #include <cstddef>
 #include <optional>
@@ -10,14 +10,14 @@
 
 namespace crm {
 
-class InMemoryClientRepository {
+class InMemoryClientRepository : public ClientRepository {
 public:
-    void add(const Client& client);
-    std::optional<Client> findById(const std::string& id) const;
-    std::vector<Client> findAll() const;
-    void update(const Client& client);
-    bool remove(const std::string& id);
-    std::size_t size() const;
+    void add(const Client& client) override;
+    std::optional<Client> findById(const std::string& id) const override;
+    std::vector<Client> findAll() const override;
+    void update(const Client& client) override;
+    bool remove(const std::string& id) override;
+    std::size_t size() const override;
 
 private:
     std::unordered_map<std::string, Client> clients_;

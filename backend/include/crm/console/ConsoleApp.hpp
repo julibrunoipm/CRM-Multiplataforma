@@ -1,6 +1,6 @@
 #pragma once
 
-#include "crm/repository/InMemoryClientRepository.hpp"
+#include "crm/repository/ClientRepository.hpp"
 
 #include <istream>
 #include <ostream>
@@ -10,7 +10,7 @@ namespace crm {
 
 class ConsoleApp {
 public:
-    ConsoleApp(std::istream& input, std::ostream& output);
+    ConsoleApp(std::istream& input, std::ostream& output, ClientRepository& clients);
 
     int run();
 
@@ -26,7 +26,7 @@ private:
 
     std::istream& input_;
     std::ostream& output_;
-    InMemoryClientRepository clients_;
+    ClientRepository& clients_;
 };
 
 }  // namespace crm

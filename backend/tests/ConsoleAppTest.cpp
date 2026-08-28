@@ -1,4 +1,5 @@
 #include "crm/console/ConsoleApp.hpp"
+#include "crm/repository/InMemoryClientRepository.hpp"
 
 #include <cassert>
 #include <sstream>
@@ -19,7 +20,8 @@ int main()
         "0\n");
     ostringstream output;
 
-    crm::ConsoleApp application(input, output);
+    crm::InMemoryClientRepository clients;
+    crm::ConsoleApp application(input, output, clients);
     assert(application.run() == 0);
 
     const string result = output.str();

@@ -17,6 +17,7 @@ target_include_directories(crm_domain
 )
 
 add_library(crm_application
+    src/repository/FileClientRepository.cpp
     src/repository/InMemoryClientRepository.cpp
 )
 
@@ -80,6 +81,16 @@ if(BUILD_TESTING)
     )
 
     add_test(NAME client_repository_test COMMAND client_repository_test)
+
+    add_executable(file_client_repository_test
+        tests/FileClientRepositoryTest.cpp
+    )
+
+    target_link_libraries(file_client_repository_test
+        PRIVATE crm_application
+    )
+
+    add_test(NAME file_client_repository_test COMMAND file_client_repository_test)
 
     add_executable(console_app_test
         tests/ConsoleAppTest.cpp
