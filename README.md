@@ -65,6 +65,7 @@ principal muestra el frontend y las rutas que comienzan con `/api` corresponden 
 la API:
 
 - `GET /api/health`: comprueba el estado del servidor.
+- `POST /api/auth/login`: valida las credenciales de demostración.
 - `GET /api/clients`: lista los clientes.
 - `GET /api/clients/{id}`: consulta un cliente.
 - `POST /api/clients`: crea un cliente.
@@ -73,6 +74,16 @@ la API:
 
 El ejecutable inicia el servidor web de forma predeterminada. Para utilizar el
 menú anterior de terminal se puede ejecutar `crm_backend --console`.
+
+### Usuarios de demostración
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Vendedor | `vendedor@empresa.com` | `vendedor123` |
+| Gerente | `gerente@empresa.com` | `gerente123` |
+| Administrador | `admin@empresa.com` | `admin123` |
+
+Estas cuentas son temporales y se utilizan solamente durante el desarrollo local.
 
 ## Estado
 

@@ -18,7 +18,7 @@
       <h1>CRM Multiplataforma</h1>
     </header>
 
-    <main class="login" aria-labelledby="login-title">
+    <main id="login-view" class="login" aria-labelledby="login-title">
       <div class="login__icon" aria-hidden="true">🤝</div>
       <h2 id="login-title">Iniciar sesión</h2>
       <p>Ingresá con tu cuenta para acceder al CRM.</p>
@@ -53,6 +53,34 @@
       </form>
 
       <p id="status-message" class="status-message" aria-live="polite"></p>
+    </main>
+
+    <main id="dashboard-view" class="dashboard hidden" aria-labelledby="dashboard-title">
+      <div class="dashboard__heading">
+        <div>
+          <p class="dashboard__eyebrow">Panel principal</p>
+          <h2 id="dashboard-title">Bienvenido, <span id="user-name"></span></h2>
+          <p>Rol: <strong id="user-role"></strong></p>
+        </div>
+        <button id="logout-button" class="button--secondary" type="button">
+          Cerrar sesión
+        </button>
+      </div>
+
+      <section class="dashboard__grid" aria-label="Módulos del CRM">
+        <article class="module-card">
+          <h3>Clientes</h3>
+          <p>Registrá y consultá la información comercial.</p>
+        </article>
+        <article class="module-card">
+          <h3>Oportunidades</h3>
+          <p>Seguí las ventas desde el contacto hasta el cierre.</p>
+        </article>
+        <article class="module-card">
+          <h3>Inventario</h3>
+          <p>Consultá productos y disponibilidad de stock.</p>
+        </article>
+      </section>
     </main>
 
     <script src="js/app.js"></script>

@@ -14,6 +14,10 @@ body {
   margin: 0;
 }
 
+.hidden {
+  display: none !important;
+}
+
 .app-header {
   padding: 1rem 1.5rem;
   color: #ffffff;
@@ -129,9 +133,82 @@ button:focus-visible {
   color: #176b3a;
 }
 
+.status-message--error {
+  color: #b3261e;
+}
+
+.dashboard {
+  width: min(92%, 1100px);
+  margin: 3rem auto;
+}
+
+.dashboard__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard__heading h2 {
+  margin: 0.25rem 0;
+  font-size: 2rem;
+}
+
+.dashboard__heading p {
+  margin: 0;
+  color: #5f6368;
+}
+
+.dashboard__eyebrow {
+  color: #3346a8 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.module-card {
+  min-height: 170px;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgb(31 42 89 / 10%);
+}
+
+.module-card h3 {
+  margin-top: 0;
+  color: #3346a8;
+}
+
+.button--secondary {
+  width: auto;
+  color: #3346a8;
+  background: #ffffff;
+  border: 1px solid #3346a8;
+}
+
+.button--secondary:hover {
+  color: #ffffff;
+}
+
 @media (max-width: 600px) {
   .login {
     margin-top: 2rem;
     padding: 2rem 1.25rem;
+  }
+
+  .dashboard__heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dashboard__grid {
+    grid-template-columns: 1fr;
   }
 }

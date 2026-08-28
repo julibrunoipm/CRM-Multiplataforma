@@ -1,5 +1,6 @@
 #include "crm/web/WebServer.hpp"
 
+#include "crm/domain/Role.hpp"
 #include "httplib/httplib.h"
 #include "nlohmann/json.hpp"
 
@@ -80,6 +81,33 @@ public:
 
         server_.Get("/api/health", [](const httplib::Request&, httplib::Response& response) {
             sendJson(response, {{"status", "ok"}});
+        });
+
+        server_.Post("/api/auth/login", [](const httplib::Request& request, httplib::Response& response) {
+            try {
+                const json body = json::parse(request.body);
+                const string email = body.at("email").get<string>();
+                const string password = body.at("password").get<string>();
+
+                json user;
+                if (email == "vendedor@empresa.com" && password == "vendedor123") {
+                    user = {{"id", "seller-1"}, {"name", "Vendedor Demo"},
+                            {"email", email}, {"role", roleToString(Role::Seller)}};
+                } else if (email == "gerente@empresa.com" && password == "gerente123") {
+                    user = {{"id", "manager-1"}, {"name", "Gerente Demo"},
+                            {"email", email}, {"role", roleToString(Role::Manager)}};
+                } else if (email == "admin@empresa.com" && password == "admin123") {
+                    user = {{"id", "admin-1"}, {"name", "Administrador Demo"},
+                            {"email", email}, {"role", roleToString(Role::Administrator)}};
+                } else {
+                    sendJson(response, {{"error", "Correo o contrasena incorrectos"}}, 401);
+                    return;
+                }
+
+                sendJson(response, {{"user", user}});
+            } catch (const exception& error) {
+                sendBadRequest(response, error);
+            }
         });
 
         server_.Get("/api/clients", [this](const httplib::Request&, httplib::Response& response) {
