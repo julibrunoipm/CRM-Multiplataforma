@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(crm_domain
+    src/domain/Client.cpp
     src/domain/Role.cpp
     src/domain/User.cpp
 )
@@ -35,4 +36,14 @@ if(BUILD_TESTING)
     )
 
     add_test(NAME user_test COMMAND user_test)
+
+    add_executable(client_test
+        tests/ClientTest.cpp
+    )
+
+    target_link_libraries(client_test
+        PRIVATE crm_domain
+    )
+
+    add_test(NAME client_test COMMAND client_test)
 endif()
