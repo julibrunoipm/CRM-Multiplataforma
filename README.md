@@ -24,9 +24,12 @@ integraciones con redes sociales y la gestión de envíos.
 
 ## Tecnologías
 
-- **Flutter:** una única base de código para Android y Windows.
-- **Firebase Authentication:** autenticación de usuarios.
-- **Cloud Firestore:** almacenamiento central y sincronización offline.
+- **HTML:** estructura de las pantallas.
+- **CSS:** diseño adaptable a computadoras y tablets.
+- **JavaScript:** comportamiento y validaciones de la interfaz.
+- **C++:** reglas de negocio, procesamiento y backend del sistema.
+- **PWA:** instalación y funcionamiento sin conexión.
+- **Firebase:** autenticación, datos centrales y sincronización.
 - **Git y GitHub:** control de versiones y seguimiento del desarrollo.
 
 ## Etapas de desarrollo
@@ -35,8 +38,8 @@ Cada etapa se realizará en un cambio pequeño y verificable para conservar un
 historial claro en GitHub:
 
 1. Documentar alcance y plan del proyecto.
-2. Crear la estructura inicial de Flutter.
-3. Definir el modelo de datos y configurar Firebase.
+2. Crear la estructura inicial con C++, HTML, CSS y JavaScript.
+3. Convertir la aplicación en PWA y configurar el modo offline.
 4. Implementar autenticación y roles.
 5. Implementar la gestión de clientes.
 6. Implementar el pipeline de ventas.
@@ -44,6 +47,43 @@ historial claro en GitHub:
 8. Implementar inventario y descuento de stock.
 9. Crear el dashboard de métricas.
 10. Ejecutar pruebas y generar compilaciones para Android y Windows.
+
+## Estructura del proyecto
+
+```text
+backend/     Código C++ y configuración de CMake.
+frontend/    Interfaz HTML, estilos CSS, JavaScript y archivos PWA.
+```
+
+La carpeta `frontend` debe utilizarse como raíz al iniciar el servidor web para
+que el modo offline abarque toda la aplicación.
+
+## Backend web
+
+El backend publica la aplicación completa en `http://127.0.0.1:8080`. La ruta
+principal muestra el frontend y las rutas que comienzan con `/api` corresponden a
+la API:
+
+- `GET /api/health`: comprueba el estado del servidor.
+- `POST /api/auth/login`: valida las credenciales de demostración.
+- `GET /api/clients`: lista los clientes.
+- `GET /api/clients/{id}`: consulta un cliente.
+- `POST /api/clients`: crea un cliente.
+- `PUT /api/clients/{id}`: actualiza un cliente.
+- `DELETE /api/clients/{id}`: elimina un cliente.
+
+El ejecutable inicia el servidor web de forma predeterminada. Para utilizar el
+menú anterior de terminal se puede ejecutar `crm_backend --console`.
+
+### Usuarios de demostración
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Vendedor | `vendedor@empresa.com` | `vendedor123` |
+| Gerente | `gerente@empresa.com` | `gerente123` |
+| Administrador | `admin@empresa.com` | `admin123` |
+
+Estas cuentas son temporales y se utilizan solamente durante el desarrollo local.
 
 ## Estado
 
