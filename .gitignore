@@ -9,6 +9,7 @@ compile_commands.json
 *.o
 *.obj
 *.exe
+/backend/crm_backend
 .env
 .env.*
 

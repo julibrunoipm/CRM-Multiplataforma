@@ -16,12 +16,24 @@ target_include_directories(crm_domain
     PUBLIC include
 )
 
+add_library(crm_application
+    src/repository/InMemoryClientRepository.cpp
+)
+
+target_include_directories(crm_application
+    PUBLIC include
+)
+
+target_link_libraries(crm_application
+    PUBLIC crm_domain
+)
+
 add_executable(crm_backend
     src/main.cpp
 )
 
 target_link_libraries(crm_backend
-    PRIVATE crm_domain
+    PRIVATE crm_application
 )
 
 include(CTest)
@@ -46,4 +58,14 @@ if(BUILD_TESTING)
     )
 
     add_test(NAME client_test COMMAND client_test)
+
+    add_executable(client_repository_test
+        tests/InMemoryClientRepositoryTest.cpp
+    )
+
+    target_link_libraries(client_repository_test
+        PRIVATE crm_application
+    )
+
+    add_test(NAME client_repository_test COMMAND client_repository_test)
 endif()
