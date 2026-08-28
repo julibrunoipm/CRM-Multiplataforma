@@ -1,0 +1,20 @@
+{
+  "name": "crm-multiplataforma",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Clientes instalables para el sistema CRM multiplataforma.",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "desktop:start": "electron packaging/electron/main.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.4.2",
+    "@capacitor/core": "8.4.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.4.2",
+    "electron": "43.3.0"
+  }
+}

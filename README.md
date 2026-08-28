@@ -95,6 +95,19 @@ almacenan mediante el service worker de la PWA.
 Este mecanismo debe validarse nuevamente dentro de los paquetes finales de Windows
 y Android antes de publicar una versión estable.
 
+## Empaquetado de aplicaciones
+
+- **Android:** Capacitor genera el proyecto nativo a partir de `frontend/`.
+- **Windows:** Electron abre el CRM como una aplicación de escritorio.
+
+Ambos requieren Node.js LTS. Android requiere además Android Studio y su SDK. Los
+comandos iniciales son `npm install`, `npm run android:add`, `npm run android:sync`
+y `npm run desktop:start`.
+
+El cliente de Windows usa `http://127.0.0.1:8080` de forma predeterminada. La URL
+puede cambiarse mediante la variable `CRM_SERVER_URL`. La dirección del servidor
+central para Android se configurará antes de generar el APK.
+
 ## Estado
 
 Proyecto en etapa inicial: alcance y hoja de ruta definidos.
