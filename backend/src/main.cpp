@@ -37,12 +37,23 @@ int main(const int argc, char* argv[])
         : filesystem::current_path();
     crm::FileClientRepository clients(executablePath / "data" / "clients.db");
 
-    if (argc > 1 && string(argv[1]) == "--console") {
+    bool consoleMode = false;
+    string host = "127.0.0.1";
+    for (int index = 1; index < argc; ++index) {
+        const string argument = argv[index];
+        if (argument == "--console") {
+            consoleMode = true;
+        } else if (argument == "--host" && index + 1 < argc) {
+            host = argv[++index];
+        }
+    }
+
+    if (consoleMode) {
         crm::ConsoleApp application(cin, cout, clients);
         return application.run();
     }
 
     crm::WebServer server(clients, findFrontendDirectory(executablePath));
-    cout << "CRM API disponible en http://127.0.0.1:8080\n";
-    return server.listen("127.0.0.1", 8080) ? 0 : 1;
+    cout << "CRM API disponible en http://" << host << ":8080\n";
+    return server.listen(host, 8080) ? 0 : 1;
 }

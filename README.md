@@ -106,7 +106,27 @@ y `npm run desktop:start`.
 
 El cliente de Windows usa `http://127.0.0.1:8080` de forma predeterminada. La URL
 puede cambiarse mediante la variable `CRM_SERVER_URL`. La dirección del servidor
-central para Android se configurará antes de generar el APK.
+central para Android se ingresa en la pantalla de login.
+
+Para probar Android en la misma red local, el backend debe iniciarse con
+`crm_backend --host 0.0.0.0`. En el teléfono se debe ingresar la IP de la computadora,
+por ejemplo `http://192.168.1.20:8080`. El firewall debe permitir el puerto 8080.
+
+### Artefactos de prueba
+
+Las compilaciones locales se generan en `dist/`, que no se versiona:
+
+- `dist/android/CRM-Multiplataforma-debug.apk`: APK de depuración firmado
+  automáticamente, para pruebas en Android 7.0 o posterior.
+- `dist/windows/CRM-Multiplataforma-windows-x64.zip`: aplicación portable para
+  Windows x64, con el backend C++ incluido.
+
+El APK de depuración no debe publicarse en una tienda. El paquete Windows debe
+descomprimirse completo antes de ejecutar `CRM-Multiplataforma.exe`.
+
+Con un compilador MinGW disponible, `npm run desktop:build:windows` recompila el
+backend C++ y genera el cliente de Windows. Se puede seleccionar otro compilador con
+la variable `WINDOWS_CXX`.
 
 ## Estado
 

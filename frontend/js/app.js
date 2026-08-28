@@ -15,8 +15,14 @@ const clientForm = document.querySelector('#client-form');
 const clientMessage = document.querySelector('#client-message');
 const clientList = document.querySelector('#client-list');
 const clientSeller = document.querySelector('#client-seller');
+const serverUrlInput = document.querySelector('#server-url');
 let currentUser = null;
 let activeSync = null;
+
+function apiUrl(path) {
+  const serverUrl = localStorage.getItem('crmServerUrl') || '';
+  return serverUrl ? `${serverUrl}${path}` : path;
+}
 
 function showDashboard(user) {
   currentUser = user;
@@ -31,6 +37,7 @@ function showLogin() {
   dashboardView.classList.add('hidden');
   loginView.classList.remove('hidden');
   loginForm.reset();
+  serverUrlInput.value = localStorage.getItem('crmServerUrl') || '';
 }
 
 function renderClients(clients) {
@@ -73,7 +80,7 @@ async function loadClients() {
   try {
     if (navigator.onLine) {
       await syncPendingChanges();
-      const response = await fetch('/api/clients');
+      const response = await fetch(apiUrl('/api/clients'));
       if (!response.ok) {
         throw new Error('No se pudo cargar la lista de clientes');
       }
@@ -93,7 +100,7 @@ async function performSync() {
   const changes = await crmStore.getPendingChanges();
   for (const change of changes) {
     try {
-      const response = await fetch(change.url, {
+      const response = await fetch(apiUrl(change.url), {
         method: change.method,
         headers: { 'Content-Type': 'application/json' },
         body: change.body ? JSON.stringify(change.body) : undefined,
@@ -156,11 +163,13 @@ loginForm.addEventListener('submit', async (event) => {
   const formData = new FormData(loginForm);
   const email = formData.get('email').trim();
   const password = formData.get('password');
+  const serverUrl = formData.get('serverUrl').trim().replace(/\/$/, '');
+  localStorage.setItem('crmServerUrl', serverUrl);
   statusMessage.textContent = 'Validando credenciales...';
   statusMessage.className = 'status-message';
 
   try {
-    const response = await fetch('/api/auth/login', {
+    const response = await fetch(apiUrl('/api/auth/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -205,7 +214,7 @@ clientForm.addEventListener('submit', async (event) => {
 
   try {
     if (navigator.onLine) {
-      const response = await fetch('/api/clients', {
+      const response = await fetch(apiUrl('/api/clients'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(client),
@@ -246,7 +255,7 @@ clientList.addEventListener('click', async (event) => {
   const id = button.dataset.clientId;
   try {
     if (navigator.onLine) {
-      const response = await fetch(`/api/clients/${encodeURIComponent(id)}`, {
+      const response = await fetch(apiUrl(`/api/clients/${encodeURIComponent(id)}`), {
         method: 'DELETE',
       });
       if (!response.ok) {
@@ -268,6 +277,7 @@ clientList.addEventListener('click', async (event) => {
 });
 
 const storedUser = localStorage.getItem('crmUser');
+serverUrlInput.value = localStorage.getItem('crmServerUrl') || '';
 if (storedUser) {
   showDashboard(JSON.parse(storedUser));
 }
