@@ -8,7 +8,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(crm_domain
     src/domain/Client.cpp
+    src/domain/Opportunity.cpp
     src/domain/Role.cpp
+    src/domain/SaleStatus.cpp
     src/domain/User.cpp
 )
 
@@ -71,6 +73,16 @@ if(BUILD_TESTING)
     )
 
     add_test(NAME client_test COMMAND client_test)
+
+    add_executable(opportunity_test
+        tests/OpportunityTest.cpp
+    )
+
+    target_link_libraries(opportunity_test
+        PRIVATE crm_domain
+    )
+
+    add_test(NAME opportunity_test COMMAND opportunity_test)
 
     add_executable(client_repository_test
         tests/InMemoryClientRepositoryTest.cpp
