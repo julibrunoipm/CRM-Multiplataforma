@@ -60,8 +60,9 @@ que el modo offline abarque toda la aplicación.
 
 ## Backend web
 
-El backend expone una API local en `http://127.0.0.1:8080`. Sus rutas iniciales
-son:
+El backend publica la aplicación completa en `http://127.0.0.1:8080`. La ruta
+principal muestra el frontend y las rutas que comienzan con `/api` corresponden a
+la API:
 
 - `GET /api/health`: comprueba el estado del servidor.
 - `GET /api/clients`: lista los clientes.

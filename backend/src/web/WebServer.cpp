@@ -3,6 +3,7 @@
 #include "httplib/httplib.h"
 #include "nlohmann/json.hpp"
 
+#include <filesystem>
 #include <mutex>
 #include <stdexcept>
 #include <string>
@@ -63,10 +64,11 @@ void sendBadRequest(httplib::Response& response, const exception& error)
 
 class WebServer::Implementation {
 public:
-    explicit Implementation(ClientRepository& clients)
-        : clients_(clients)
+    Implementation(ClientRepository& clients, filesystem::path frontendDirectory)
+        : clients_(clients), frontendDirectory_(move(frontendDirectory))
     {
         configureRoutes();
+        configureFrontend();
     }
 
     void configureRoutes()
@@ -147,13 +149,26 @@ public:
         });
     }
 
+    void configureFrontend()
+    {
+        if (!filesystem::exists(frontendDirectory_ / "index.html")) {
+            throw runtime_error("No se encontro la carpeta del frontend: "
+                + frontendDirectory_.string());
+        }
+
+        if (!server_.set_mount_point("/", frontendDirectory_.string())) {
+            throw runtime_error("No se pudo publicar la carpeta del frontend");
+        }
+    }
+
     ClientRepository& clients_;
+    filesystem::path frontendDirectory_;
     httplib::Server server_;
     mutex mutex_;
 };
 
-WebServer::WebServer(ClientRepository& clients)
-    : implementation_(make_unique<Implementation>(clients))
+WebServer::WebServer(ClientRepository& clients, filesystem::path frontendDirectory)
+    : implementation_(make_unique<Implementation>(clients, move(frontendDirectory)))
 {
 }
 

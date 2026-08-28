@@ -2,6 +2,7 @@
 
 #include "crm/repository/ClientRepository.hpp"
 
+#include <filesystem>
 #include <memory>
 #include <string>
 
@@ -9,7 +10,7 @@ namespace crm {
 
 class WebServer {
 public:
-    explicit WebServer(ClientRepository& clients);
+    WebServer(ClientRepository& clients, std::filesystem::path frontendDirectory);
     ~WebServer();
 
     WebServer(const WebServer&) = delete;
