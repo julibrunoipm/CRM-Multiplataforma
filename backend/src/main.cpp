@@ -1,7 +1,9 @@
 #include <iostream>
 
+using namespace std;
+
 int main()
 {
-    std::cout << "Backend del CRM iniciado" << std::endl;
+    cout << "Backend del CRM iniciado" << endl;
     return 0;
 }

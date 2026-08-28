@@ -2,9 +2,11 @@
 
 #include <stdexcept>
 
+using namespace std;
+
 namespace crm {
 
-std::string roleToString(const Role role)
+string roleToString(const Role role)
 {
     switch (role) {
     case Role::Seller:
@@ -15,10 +17,10 @@ std::string roleToString(const Role role)
         return "administrador";
     }
 
-    throw std::invalid_argument("Rol desconocido");
+    throw invalid_argument("Rol desconocido");
 }
 
-Role roleFromString(const std::string_view role)
+Role roleFromString(const string_view role)
 {
     if (role == "vendedor") {
         return Role::Seller;
@@ -30,7 +32,7 @@ Role roleFromString(const std::string_view role)
         return Role::Administrator;
     }
 
-    throw std::invalid_argument("Rol desconocido: " + std::string(role));
+    throw invalid_argument("Rol desconocido: " + string(role));
 }
 
 }  // namespace crm

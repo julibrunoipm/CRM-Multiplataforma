@@ -4,6 +4,8 @@
 #include <cassert>
 #include <stdexcept>
 
+using namespace std;
+
 int main()
 {
     crm::User seller("user-1", "Ana", "ana@empresa.com", crm::Role::Seller);
@@ -23,7 +25,7 @@ int main()
     bool invalidRoleRejected = false;
     try {
         static_cast<void>(crm::roleFromString("invitado"));
-    } catch (const std::invalid_argument&) {
+    } catch (const invalid_argument&) {
         invalidRoleRejected = true;
     }
     assert(invalidRoleRejected);
