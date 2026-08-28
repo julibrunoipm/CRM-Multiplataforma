@@ -71,6 +71,7 @@
         <article class="module-card">
           <h3>Clientes</h3>
           <p>Registrá y consultá la información comercial.</p>
+          <button id="open-clients-button" type="button">Gestionar clientes</button>
         </article>
         <article class="module-card">
           <h3>Oportunidades</h3>
@@ -80,6 +81,58 @@
           <h3>Inventario</h3>
           <p>Consultá productos y disponibilidad de stock.</p>
         </article>
+      </section>
+
+      <section id="clients-section" class="clients-section hidden" aria-labelledby="clients-title">
+        <div class="section-heading">
+          <div>
+            <p class="dashboard__eyebrow">CRM</p>
+            <h3 id="clients-title">Clientes</h3>
+          </div>
+          <button id="close-clients-button" class="button--secondary" type="button">
+            Volver al panel
+          </button>
+        </div>
+
+        <form id="client-form" class="client-form">
+          <h4>Nuevo cliente</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="client-id">Identificador</label>
+              <input id="client-id" name="id" required placeholder="cliente-001">
+            </div>
+            <div class="form-field">
+              <label for="client-name">Nombre</label>
+              <input id="client-name" name="name" required>
+            </div>
+            <div class="form-field">
+              <label for="client-email">Correo</label>
+              <input id="client-email" name="email" type="email">
+            </div>
+            <div class="form-field">
+              <label for="client-phone">Teléfono</label>
+              <input id="client-phone" name="phone" type="tel">
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="client-needs">Necesidades</label>
+              <textarea id="client-needs" name="needs" rows="3"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="client-seller">ID del vendedor</label>
+              <input id="client-seller" name="assignedSellerId" required>
+            </div>
+          </div>
+          <button type="submit">Guardar cliente</button>
+          <p id="client-message" class="status-message" aria-live="polite"></p>
+        </form>
+
+        <div class="client-list-heading">
+          <h4>Clientes registrados</h4>
+          <button id="refresh-clients-button" class="button--secondary" type="button">
+            Actualizar lista
+          </button>
+        </div>
+        <div id="client-list" class="client-list"></div>
       </section>
     </main>
 

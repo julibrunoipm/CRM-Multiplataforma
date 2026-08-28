@@ -197,6 +197,96 @@ button:focus-visible {
   color: #ffffff;
 }
 
+.clients-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgb(31 42 89 / 10%);
+}
+
+.section-heading,
+.client-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-heading h3,
+.client-list-heading h4 {
+  margin: 0.25rem 0;
+}
+
+.client-form {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  background: #f7f8fc;
+  border-radius: 10px;
+}
+
+.client-form h4 {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-field--wide {
+  grid-column: 1 / -1;
+}
+
+.form-field textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  resize: vertical;
+  border: 1px solid #aeb4c2;
+  border-radius: 8px;
+}
+
+.client-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.client-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f7f8fc;
+  border-radius: 10px;
+}
+
+.client-row p {
+  margin: 0;
+}
+
+.client-row__name {
+  font-weight: 700;
+}
+
+.client-row button {
+  width: auto;
+  color: #b3261e;
+  background: #ffffff;
+  border: 1px solid #b3261e;
+}
+
+.empty-state {
+  padding: 1.5rem;
+  color: #5f6368;
+  text-align: center;
+  background: #f7f8fc;
+  border-radius: 10px;
+}
+
 @media (max-width: 600px) {
   .login {
     margin-top: 2rem;
@@ -210,5 +300,16 @@ button:focus-visible {
 
   .dashboard__grid {
     grid-template-columns: 1fr;
+  }
+
+  .form-grid,
+  .client-row {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .client-list-heading {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
