@@ -1,9 +1,10 @@
-const CACHE_NAME = 'crm-shell-v4';
+const CACHE_NAME = 'crm-shell-v5';
 const APP_SHELL = [
   './',
   './index.html',
   './css/styles.css',
   './js/app.js',
+  './js/offline-store.js',
   './manifest.webmanifest',
   './assets/icons/crm-icon.svg',
 ];

@@ -16,6 +16,7 @@ const clientMessage = document.querySelector('#client-message');
 const clientList = document.querySelector('#client-list');
 const clientSeller = document.querySelector('#client-seller');
 let currentUser = null;
+let activeSync = null;
 
 function showDashboard(user) {
   currentUser = user;
@@ -70,14 +71,57 @@ function renderClients(clients) {
 async function loadClients() {
   clientList.innerHTML = '<p class="empty-state">Cargando clientes...</p>';
   try {
-    const response = await fetch('/api/clients');
-    if (!response.ok) {
-      throw new Error('No se pudo cargar la lista de clientes');
+    if (navigator.onLine) {
+      await syncPendingChanges();
+      const response = await fetch('/api/clients');
+      if (!response.ok) {
+        throw new Error('No se pudo cargar la lista de clientes');
+      }
+      await crmStore.replaceClients(await response.json());
     }
-    renderClients(await response.json());
+
+    renderClients(await crmStore.getClients());
   } catch (error) {
-    clientList.innerHTML = `<p class="empty-state">${error.message}</p>`;
+    const message = document.createElement('p');
+    message.className = 'empty-state';
+    message.textContent = error.message;
+    clientList.replaceChildren(message);
   }
+}
+
+async function performSync() {
+  const changes = await crmStore.getPendingChanges();
+  for (const change of changes) {
+    try {
+      const response = await fetch(change.url, {
+        method: change.method,
+        headers: { 'Content-Type': 'application/json' },
+        body: change.body ? JSON.stringify(change.body) : undefined,
+      });
+      const duplicateCreate = change.method === 'POST' && response.status === 409;
+      const missingDelete = change.method === 'DELETE' && response.status === 404;
+
+      if (!response.ok && !duplicateCreate && !missingDelete) {
+        break;
+      }
+      await crmStore.removePendingChange(change.queueId);
+    } catch {
+      break;
+    }
+  }
+}
+
+function syncPendingChanges() {
+  if (!navigator.onLine) {
+    return Promise.resolve();
+  }
+
+  if (!activeSync) {
+    activeSync = performSync().finally(() => {
+      activeSync = null;
+    });
+  }
+  return activeSync;
 }
 
 function updateConnectionStatus() {
@@ -86,6 +130,10 @@ function updateConnectionStatus() {
   connectionStatus.textContent = isOnline ? 'Con conexión' : 'Modo sin conexión';
   connectionStatus.classList.toggle('connection-status--online', isOnline);
   connectionStatus.classList.toggle('connection-status--offline', !isOnline);
+
+  if (isOnline) {
+    syncPendingChanges();
+  }
 }
 
 window.addEventListener('online', updateConnectionStatus);
@@ -123,7 +171,7 @@ loginForm.addEventListener('submit', async (event) => {
       throw new Error(result.error || 'No se pudo iniciar sesión');
     }
 
-    sessionStorage.setItem('crmUser', JSON.stringify(result.user));
+    localStorage.setItem('crmUser', JSON.stringify(result.user));
     statusMessage.textContent = '';
     showDashboard(result.user);
   } catch (error) {
@@ -133,7 +181,7 @@ loginForm.addEventListener('submit', async (event) => {
 });
 
 logoutButton.addEventListener('click', () => {
-  sessionStorage.removeItem('crmUser');
+  localStorage.removeItem('crmUser');
   showLogin();
 });
 
@@ -156,19 +204,27 @@ clientForm.addEventListener('submit', async (event) => {
   const client = Object.fromEntries(new FormData(clientForm));
 
   try {
-    const response = await fetch('/api/clients', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(client),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      throw new Error(result.error || 'No se pudo guardar el cliente');
+    if (navigator.onLine) {
+      const response = await fetch('/api/clients', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(client),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'No se pudo guardar el cliente');
+      }
+      await crmStore.saveClient(result);
+    } else {
+      await crmStore.saveClient({ ...client, active: true });
+      await crmStore.enqueue({ method: 'POST', url: '/api/clients', body: client });
     }
 
     clientForm.reset();
     clientSeller.value = currentUser.id;
-    clientMessage.textContent = 'Cliente guardado correctamente.';
+    clientMessage.textContent = navigator.onLine
+      ? 'Cliente guardado correctamente.'
+      : 'Cliente guardado localmente. Se sincronizará al recuperar conexión.';
     clientMessage.className = 'status-message status-message--success';
     await loadClients();
   } catch (error) {
@@ -187,18 +243,31 @@ clientList.addEventListener('click', async (event) => {
     return;
   }
 
-  const response = await fetch(`/api/clients/${encodeURIComponent(button.dataset.clientId)}`, {
-    method: 'DELETE',
-  });
-  if (response.ok) {
-    await loadClients();
-  } else {
-    clientMessage.textContent = 'No se pudo eliminar el cliente.';
+  const id = button.dataset.clientId;
+  try {
+    if (navigator.onLine) {
+      const response = await fetch(`/api/clients/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+      if (!response.ok) {
+        throw new Error('No se pudo eliminar el cliente.');
+      }
+    } else {
+      await crmStore.enqueue({
+        method: 'DELETE',
+        url: `/api/clients/${encodeURIComponent(id)}`,
+      });
+    }
+
+    await crmStore.removeClient(id);
+    renderClients(await crmStore.getClients());
+  } catch (error) {
+    clientMessage.textContent = error.message;
     clientMessage.className = 'status-message status-message--error';
   }
 });
 
-const storedUser = sessionStorage.getItem('crmUser');
+const storedUser = localStorage.getItem('crmUser');
 if (storedUser) {
   showDashboard(JSON.parse(storedUser));
 }

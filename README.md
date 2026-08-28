@@ -85,6 +85,16 @@ menú anterior de terminal se puede ejecutar `crm_backend --console`.
 
 Estas cuentas son temporales y se utilizan solamente durante el desarrollo local.
 
+## Funcionamiento offline
+
+El frontend conserva los clientes en IndexedDB. Cuando no hay conexión permite
+registrar y eliminar clientes localmente, guarda esas operaciones en una cola y las
+envía al backend al recuperar Internet. La interfaz y sus recursos esenciales se
+almacenan mediante el service worker de la PWA.
+
+Este mecanismo debe validarse nuevamente dentro de los paquetes finales de Windows
+y Android antes de publicar una versión estable.
+
 ## Estado
 
 Proyecto en etapa inicial: alcance y hoja de ruta definidos.
