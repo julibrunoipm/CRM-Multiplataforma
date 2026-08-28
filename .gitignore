@@ -1,18 +1,12 @@
-# CMake / C++
+# Dependencies and generated files
+node_modules/
+dist/
 build/
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-compile_commands.json
-*.o
-*.obj
-*.exe
-*.dll
-*.so
+.env
+.env.*
 
 # IDE
 .idea/
-*.iml
 .vscode/
 
 # Operating system

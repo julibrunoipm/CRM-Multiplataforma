@@ -24,10 +24,11 @@ integraciones con redes sociales y la gestión de envíos.
 
 ## Tecnologías
 
-- **C++ y Qt 6:** una única base de código para Android y Windows.
-- **CMake:** configuración y compilación del proyecto.
-- **SQLite:** persistencia local para el funcionamiento sin conexión.
-- **API y base de datos central:** autenticación y sincronización remota.
+- **HTML:** estructura de las pantallas.
+- **CSS:** diseño adaptable a computadoras y tablets.
+- **JavaScript:** comportamiento, validaciones y lógica del sistema.
+- **PWA:** instalación y funcionamiento sin conexión.
+- **Firebase:** autenticación, datos centrales y sincronización.
 - **Git y GitHub:** control de versiones y seguimiento del desarrollo.
 
 ## Etapas de desarrollo
@@ -36,8 +37,8 @@ Cada etapa se realizará en un cambio pequeño y verificable para conservar un
 historial claro en GitHub:
 
 1. Documentar alcance y plan del proyecto.
-2. Crear la estructura inicial de C++ y Qt.
-3. Definir el modelo de datos y la persistencia con SQLite.
+2. Crear la estructura inicial con HTML, CSS y JavaScript.
+3. Convertir la aplicación en PWA y configurar el modo offline.
 4. Implementar autenticación y roles.
 5. Implementar la gestión de clientes.
 6. Implementar el pipeline de ventas.
