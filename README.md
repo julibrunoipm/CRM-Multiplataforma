@@ -26,7 +26,8 @@ integraciones con redes sociales y la gestión de envíos.
 
 - **HTML:** estructura de las pantallas.
 - **CSS:** diseño adaptable a computadoras y tablets.
-- **JavaScript:** comportamiento, validaciones y lógica del sistema.
+- **JavaScript:** comportamiento y validaciones de la interfaz.
+- **C++:** reglas de negocio, procesamiento y backend del sistema.
 - **PWA:** instalación y funcionamiento sin conexión.
 - **Firebase:** autenticación, datos centrales y sincronización.
 - **Git y GitHub:** control de versiones y seguimiento del desarrollo.
@@ -37,7 +38,7 @@ Cada etapa se realizará en un cambio pequeño y verificable para conservar un
 historial claro en GitHub:
 
 1. Documentar alcance y plan del proyecto.
-2. Crear la estructura inicial con HTML, CSS y JavaScript.
+2. Crear la estructura inicial con C++, HTML, CSS y JavaScript.
 3. Convertir la aplicación en PWA y configurar el modo offline.
 4. Implementar autenticación y roles.
 5. Implementar la gestión de clientes.
