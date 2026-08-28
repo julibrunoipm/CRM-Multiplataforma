@@ -48,6 +48,16 @@ historial claro en GitHub:
 9. Crear el dashboard de métricas.
 10. Ejecutar pruebas y generar compilaciones para Android y Windows.
 
+## Estructura del proyecto
+
+```text
+backend/     Código C++ y configuración de CMake.
+frontend/    Interfaz HTML, estilos CSS, JavaScript y archivos PWA.
+```
+
+La carpeta `frontend` debe utilizarse como raíz al iniciar el servidor web para
+que el modo offline abarque toda la aplicación.
+
 ## Estado
 
 Proyecto en etapa inicial: alcance y hoja de ruta definidos.
