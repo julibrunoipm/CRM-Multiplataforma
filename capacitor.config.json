@@ -1,0 +1,8 @@
+{
+  "appId": "ar.edu.ipm.crm",
+  "appName": "CRM Multiplataforma",
+  "webDir": "frontend",
+  "android": {
+    "allowMixedContent": true
+  }
+}

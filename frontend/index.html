@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Sistema CRM Multiplataforma para gestión integral de ventas, clientes e inventario.">
+    <title>CRM Enterprise | Gestión Comercial Multiplataforma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/icons/crm-icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container"></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-view" class="login-wrapper">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-icon">⚡</div>
+          <span class="brand-title">CRM Multiplataforma</span>
+        </div>
+        
+        <div class="login-header">
+          <h2>Bienvenido</h2>
+          <p>Ingresá tus credenciales para acceder al sistema.</p>
+        </div>
+
+        <div class="quick-demo-accounts">
+          <span>Acceso Rápido Demo:</span>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" data-email="vendedor@empresa.com" data-pass="vendedor123">👤 Vendedor</button>
+            <button type="button" class="demo-chip" data-email="gerente@empresa.com" data-pass="gerente123">💼 Gerente</button>
+            <button type="button" class="demo-chip" data-email="admin@empresa.com" data-pass="admin123">🛡️ Admin</button>
+          </div>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" class="input-control" type="email" placeholder="usuario@empresa.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input id="password" name="password" class="input-control" type="password" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-group">
+            <label for="server-url">Servidor API</label>
+            <input id="server-url" name="serverUrl" class="input-control" type="url" placeholder="http://127.0.0.1:8080 (vacío para default)">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            Iniciar Sesión
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAIN APP VIEW (DASHBOARD & MODULES) -->
+    <div id="app-view" class="app-container hidden">
+      
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-icon">⚡</div>
+          <span class="brand-title">CRM System</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-target="dashboard-section">
+            <span class="icon">📊</span> Panel Principal
+          </button>
+          <button class="nav-item" data-target="clients-section">
+            <span class="icon">👥</span> Clientes
+          </button>
+          <button class="nav-item" data-target="pipeline-section">
+            <span class="icon">💼</span> Pipeline de Ventas
+          </button>
+          <button class="nav-item" data-target="inventory-section">
+            <span class="icon">📦</span> Inventario
+          </button>
+          <button class="nav-item" data-target="metrics-section">
+            <span class="icon">📈</span> Métricas y Reportes
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user-badge">
+            <div class="user-avatar" id="user-avatar-initial">U</div>
+            <div class="user-info">
+              <span class="user-name" id="user-name">Usuario</span>
+              <span class="user-role-badge" id="user-role">Vendedor</span>
+            </div>
+          </div>
+          <button id="logout-button" class="btn btn-secondary btn-sm" style="width: 100%;">
+            Cerrar Sesión
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-wrapper">
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <h2 id="view-title">Panel Principal</h2>
+          </div>
+          <div class="top-bar-right">
+            <span id="connection-badge" class="sync-badge online">
+              <span class="dot">●</span> En línea
+            </span>
+            <button id="btn-theme-toggle" class="btn btn-secondary btn-sm">🌓 Tema</button>
+            <button id="btn-load-demo-data" class="btn btn-secondary btn-sm">✨ Cargar Datos Demo</button>
+          </div>
+        </header>
+
+        <main class="content-viewport">
+          
+          <!-- SECTION 1: DASHBOARD OVERVIEW -->
+          <section id="dashboard-section" class="app-section">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon revenue">💰</div>
+                <div class="stat-content">
+                  <h4>Ventas Ganadas</h4>
+                  <div class="stat-value" id="kpi-revenue">$0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon clients">👥</div>
+                <div class="stat-content">
+                  <h4>Total Clientes</h4>
+                  <div class="stat-value" id="kpi-clients">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon pipeline">💼</div>
+                <div class="stat-content">
+                  <h4>En Negociación</h4>
+                  <div class="stat-value" id="kpi-pipeline">$0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon conversion">🎯</div>
+                <div class="stat-content">
+                  <h4>Efectividad</h4>
+                  <div class="stat-value" id="kpi-conversion">0%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Resumen Rápido de Oportunidades</h3>
+                <button class="btn btn-primary btn-sm" onclick="navigateToSection('pipeline-section')">Ir al Tablero Kanban →</button>
+              </div>
+              <div id="dashboard-summary-content">
+                <p style="color: var(--text-muted);">Cargando actividad comercial reciente...</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: CLIENTS -->
+          <section id="clients-section" class="app-section hidden">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Directorio de Clientes</h3>
+                  <p style="color: var(--text-muted); font-size: 0.85rem;">Consulta, alta y seguimiento comercial de cuentas.</p>
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                  <div class="search-bar">
+                    <span>🔍</span>
+                    <input type="text" id="client-search-input" placeholder="Buscar por nombre, email o ID...">
+                  </div>
+                  <button id="btn-open-client-modal" class="btn btn-primary">
+                    + Nuevo Cliente
+                  </button>
+                </div>
+              </div>
+
+              <div class="data-table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Identificador</th>
+                      <th>Nombre / Razón Social</th>
+                      <th>Contacto</th>
+                      <th>Vendedor</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clients-table-body">
+                    <!-- Dynamic client rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: PIPELINE (KANBAN) -->
+          <section id="pipeline-section" class="app-section hidden">
+            <div class="panel-header" style="margin-bottom: 1.5rem;">
+              <div>
+                <h3>Pipeline de Ventas</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Flujo de conversión comercial desde primer contacto a cierre.</p>
+              </div>
+              <button id="btn-open-opportunity-modal" class="btn btn-primary">
+                + Nueva Oportunidad
+              </button>
+            </div>
+
+            <div class="kanban-board">
+              <!-- Contacto -->
+              <div class="kanban-column">
+                <div class="kanban-col-header contact">
+                  <span class="kanban-col-title">📞 Contacto Inicial</span>
+                  <span class="badge" id="count-contact">0</span>
+                </div>
+                <div class="kanban-cards-container" id="kanban-contact"></div>
+              </div>
+
+              <!-- Negociación -->
+              <div class="kanban-column">
+                <div class="kanban-col-header negotiation">
+                  <span class="kanban-col-title">💬 En Negociación</span>
+                  <span class="badge" id="count-negotiation">0</span>
+                </div>
+                <div class="kanban-cards-container" id="kanban-negotiation"></div>
+              </div>
+
+              <!-- Ganada -->
+              <div class="kanban-column">
+                <div class="kanban-col-header won">
+                  <span class="kanban-col-title">🏆 Ventas Ganadas</span>
+                  <span class="badge" id="count-won">0</span>
+                </div>
+                <div class="kanban-cards-container" id="kanban-won"></div>
+              </div>
+
+              <!-- Perdida -->
+              <div class="kanban-column">
+                <div class="kanban-col-header lost">
+                  <span class="kanban-col-title">❌ Descartadas / Perdidas</span>
+                  <span class="badge" id="count-lost">0</span>
+                </div>
+                <div class="kanban-cards-container" id="kanban-lost"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: INVENTORY -->
+          <section id="inventory-section" class="app-section hidden">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Catálogo de Productos y Stock</h3>
+                  <p style="color: var(--text-muted); font-size: 0.85rem;">Disponibilidad de artículos para asignación a presupuestos.</p>
+                </div>
+                <button id="btn-open-product-modal" class="btn btn-primary">
+                  + Registrar Producto
+                </button>
+              </div>
+
+              <div class="data-table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Código</th>
+                      <th>Producto</th>
+                      <th>Categoría</th>
+                      <th>Precio Unitario</th>
+                      <th>Stock Disponible</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-table-body">
+                    <!-- Dynamic inventory rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5: METRICS -->
+          <section id="metrics-section" class="app-section hidden">
+            <div class="panel-card">
+              <h3>Rendimiento del Equipo Comercial</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Comparativa de ventas y conversión por vendedor.</p>
+              <div id="metrics-content">
+                <!-- Dynamic ranking content -->
+              </div>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- MODAL: CREAR/EDITAR CLIENTE -->
+    <div id="client-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="client-modal-title">Registrar Nuevo Cliente</h3>
+          <button type="button" class="btn-sm btn-secondary" onclick="closeModals()">✕</button>
+        </div>
+        <form id="client-modal-form">
+          <div class="form-group">
+            <label for="modal-client-id">ID de Cliente</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input id="modal-client-id" name="id" class="input-control" required placeholder="CLI-101">
+              <button type="button" id="btn-autogen-id" class="btn btn-secondary btn-sm">Auto</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="modal-client-name">Nombre o Empresa</label>
+            <input id="modal-client-name" name="name" class="input-control" required placeholder="Ej: Tech Solutions SRL">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="modal-client-email">Email</label>
+              <input id="modal-client-email" name="email" class="input-control" type="email" placeholder="contacto@empresa.com">
+            </div>
+            <div class="form-group">
+              <label for="modal-client-phone">Teléfono</label>
+              <input id="modal-client-phone" name="phone" class="input-control" placeholder="+54 11 ...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="modal-client-needs">Necesidad / Descripción Comercial</label>
+            <textarea id="modal-client-needs" name="needs" class="input-control" rows="3" placeholder="Requerimientos del cliente..."></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModals()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar Cliente</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: CREAR OPORTUNIDAD -->
+    <div id="opportunity-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Nueva Oportunidad de Venta</h3>
+          <button type="button" class="btn-sm btn-secondary" onclick="closeModals()">✕</button>
+        </div>
+        <form id="opportunity-modal-form">
+          <div class="form-group">
+            <label for="opp-title">Título de la Oportunidad</label>
+            <input id="opp-title" name="title" class="input-control" required placeholder="Ej: Licencia Anual ERP">
+          </div>
+          <div class="form-group">
+            <label for="opp-client">Cliente</label>
+            <select id="opp-client" name="clientId" class="input-control" required>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="opp-value">Valor Estimado ($)</label>
+              <input id="opp-value" name="value" type="number" step="0.01" class="input-control" required placeholder="50000">
+            </div>
+            <div class="form-group">
+              <label for="opp-stage">Etapa Inicial</label>
+              <select id="opp-stage" name="stage" class="input-control">
+                <option value="contact">Contacto Inicial</option>
+                <option value="negotiation">Negociación</option>
+                <option value="won">Ganada</option>
+                <option value="lost">Perdida</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModals()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Crear Oportunidad</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: CREAR PRODUCTO -->
+    <div id="product-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Registrar Producto</h3>
+          <button type="button" class="btn-sm btn-secondary" onclick="closeModals()">✕</button>
+        </div>
+        <form id="product-modal-form">
+          <div class="form-group">
+            <label for="prod-code">Código SKU</label>
+            <input id="prod-code" name="code" class="input-control" required placeholder="PROD-001">
+          </div>
+          <div class="form-group">
+            <label for="prod-name">Nombre del Producto</label>
+            <input id="prod-name" name="name" class="input-control" required placeholder="Ej: Consultoría CRM">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="prod-price">Precio Unitario ($)</label>
+              <input id="prod-price" name="price" type="number" step="0.01" class="input-control" required placeholder="1200.00">
+            </div>
+            <div class="form-group">
+              <label for="prod-stock">Stock Inicial</label>
+              <input id="prod-stock" name="stock" type="number" class="input-control" required placeholder="25">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModals()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar Producto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/offline-store.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CRM">
+  <rect width="512" height="512" rx="96" fill="#3346a8"/>
+  <circle cx="188" cy="190" r="62" fill="#ffffff"/>
+  <circle cx="324" cy="190" r="62" fill="#dfe4ff"/>
+  <path d="M80 398c8-76 50-116 108-116s100 40 108 116" fill="#ffffff"/>
+  <path d="M216 398c8-76 50-116 108-116s100 40 108 116" fill="#dfe4ff"/>
+</svg>

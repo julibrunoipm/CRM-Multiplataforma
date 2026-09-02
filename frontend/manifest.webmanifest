@@ -1,0 +1,19 @@
+{
+  "name": "CRM Multiplataforma",
+  "short_name": "CRM",
+  "description": "Sistema multiplataforma para la gestión comercial.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#3346a8",
+  "icons": [
+    {
+      "src": "assets/icons/crm-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
